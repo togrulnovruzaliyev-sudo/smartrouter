@@ -13,13 +13,19 @@ def get_country():
 
     try:
         response = requests.get(
-            f"https://ipapi.co/{ip}/country/",
+            f"https://ipwho.is/{ip}",
             timeout=10
         )
         response.raise_for_status()
 
-        country = response.text.strip().upper()
-        return country if len(country) == 2 else None
+        data = response.json()
+
+        if data.get("success") is True:
+            country = data.get("country_code", "").upper()
+            return country if len(country) == 2 else None
+
+        print("GEOIP ERROR:", data.get("message"))
+        return None
 
     except Exception as e:
         print("GEOIP ERROR:", e)
