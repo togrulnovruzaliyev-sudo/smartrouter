@@ -24,15 +24,14 @@ def get_country():
             f"https://ipwho.is/{ip}",
             timeout=10
         )
-        response.raise_for_status()
 
+        response.raise_for_status()
         data = response.json()
 
         if data.get("success") is True:
             country = data.get("country_code", "").upper()
             return country if len(country) == 2 else None
 
-        print("GEOIP ERROR:", data.get("message"))
         return None
 
     except Exception as e:
@@ -44,6 +43,7 @@ def get_country():
 def home():
     country = get_country()
 
+    # Uzbekistan
     if country == "UZ":
         return """
         <!DOCTYPE html>
@@ -57,43 +57,44 @@ def home():
                     margin: 0;
                     min-height: 100vh;
                     display: flex;
-                    justify-content: center;
                     align-items: center;
+                    justify-content: center;
                     padding: 20px;
-                    box-sizing: border-box;
                     font-family: Arial, sans-serif;
-                    background: linear-gradient(135deg,#064e3b,#15803d);
+                    background: linear-gradient(135deg, #092c24, #14634a);
                     color: white;
                     text-align: center;
                 }
                 .card {
-                    max-width: 430px;
+                    max-width: 500px;
                     padding: 40px 25px;
+                    background: rgba(255,255,255,.10);
                     border-radius: 24px;
-                    background: rgba(255,255,255,.12);
                 }
-                .flag { font-size: 55px; }
-                h1 { font-size: 30px; }
+                h1 { font-size: 32px; }
                 p { font-size: 18px; line-height: 1.6; }
                 a {
-                    display: block;
-                    margin-top: 30px;
-                    padding: 18px;
-                    border-radius: 14px;
-                    background: #facc15;
-                    color: #173b22;
+                    display: inline-block;
+                    margin-top: 20px;
+                    padding: 17px 30px;
+                    background: #e7c56a;
+                    color: #17251d;
                     text-decoration: none;
                     font-weight: bold;
+                    border-radius: 12px;
                 }
             </style>
         </head>
         <body>
             <div class="card">
-                <div class="flag">🇺🇿</div>
                 <h1>Ajoyib yangilik!</h1>
                 <h2>Siz uchun maxsus bonuslar!</h2>
-                <p>Endi biz bilan yanada ko‘proq o‘ynang!</p>
-                <p>Siz uchun bonuslar mavjud. Tugmani bosing va bonuslar haqida batafsil ma’lumot oling!</p>
+                <p>
+                    Endi biz bilan yanada ko‘proq o‘ynang!
+                    Siz uchun bonuslar mavjud.
+                    Tugmani bosing va bonuslar haqida
+                    batafsil ma’lumot oling!
+                </p>
                 <a href="/continue">BONUSLARNI OLISH</a>
                 <p style="font-size:13px">
                     Bonus shartlari va foydalanish qoidalari bilan tanishing.
@@ -103,6 +104,25 @@ def home():
         </html>
         """
 
+    # Country could not be determined
+    if country is None:
+        return """
+        <!DOCTYPE html>
+        <html lang="ru">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <title>Региональная доступность</title>
+        </head>
+        <body style="font-family:Arial;text-align:center;padding:60px 20px">
+            <h1>Не удалось определить ваш регион</h1>
+            <p>Пожалуйста, попробуйте открыть страницу позже.</p>
+        </body>
+        </html>
+        """
+
+    # Other regions
+    return """
     
 <!DOCTYPE html>
 <html lang="en">
@@ -330,4 +350,3 @@ footer {
 
 </body>
 </html>
-
