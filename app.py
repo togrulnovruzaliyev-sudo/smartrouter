@@ -103,50 +103,231 @@ def home():
         </html>
         """
 
-    if country is None:
-        return """
-        <!DOCTYPE html>
-        <html lang="ru">
-        <head>
-            <meta charset="UTF-8">
-            <meta name="viewport" content="width=device-width, initial-scale=1">
-            <title>Региональная проверка</title>
-        </head>
-        <body style="font-family:Arial;text-align:center;padding:60px 20px">
-            <h2>Не удалось определить ваш регион</h2>
-            <p>Пожалуйста, попробуйте открыть страницу позже.</p>
-        </body>
-        </html>
-        """, 503
+    
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUXORA | Premium Furniture</title>
+<style>
+* { box-sizing: border-box; }
 
-    return """
-    <!DOCTYPE html>
-    <html lang="ru">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Региональная доступность</title>
-    </head>
-    <body style="font-family:Arial;text-align:center;padding:60px 20px">
-        <h1>Сервис пока недоступен в вашем регионе</h1>
-        <p>Благодарим за интерес к нашему сервису.</p>
-    </body>
-    </html>
-    """
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #28251f;
+    background: #f7f5f0;
+}
 
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 7%;
+    background: #171713;
+    color: white;
+}
 
-@app.route("/continue")
-def continue_to_destination():
-    country = get_country()
+.logo {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    letter-spacing: 5px;
+    color: #d5b77a;
+}
 
-    if country is None:
-        return "Не удалось определить ваш регион. Попробуйте позже.", 503
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
 
-    if country != "UZ":
-        return redirect("/")
+.hero {
+    min-height: 580px;
+    background:
+      linear-gradient(90deg,rgba(0,0,0,.65),rgba(0,0,0,.05)),
+      url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1800");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding: 8%;
+    color: white;
+}
 
-    return redirect(DESTINATION_URL)
+.hero-content { max-width: 540px; }
 
+.hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(42px,6vw,72px);
+    font-weight: normal;
+    margin-bottom: 20px;
+}
 
-if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000)
+.hero p {
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.button {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 17px 32px;
+    background: #c5a46d;
+    color: #171713;
+    text-decoration: none;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.section {
+    padding: 75px 7%;
+    text-align: center;
+}
+
+.section h2 {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    font-weight: normal;
+}
+
+.subtitle {
+    color: #777;
+    margin-bottom: 45px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+    gap: 28px;
+    text-align: left;
+}
+
+.product {
+    background: white;
+    padding-bottom: 22px;
+}
+
+.product img {
+    width: 100%;
+    height: 290px;
+    object-fit: cover;
+}
+
+.product h3 {
+    margin: 18px 18px 8px;
+    font-family: Georgia, serif;
+    font-size: 22px;
+}
+
+.product p {
+    margin: 0 18px;
+    color: #a18453;
+}
+
+.about {
+    background: #eae5dc;
+    padding: 75px 10%;
+    text-align: center;
+}
+
+.about p {
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.9;
+    color: #625e56;
+}
+
+footer {
+    background: #171713;
+    color: #ccc;
+    text-align: center;
+    padding: 35px;
+}
+
+@media(max-width:600px) {
+    header { padding: 20px; }
+    nav a { margin-left: 10px; font-size: 10px; }
+    .logo { font-size: 23px; }
+    .hero { min-height: 480px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">LUXORA</div>
+    <nav>
+        <a href="#collection">COLLECTION</a>
+        <a href="#about">ABOUT</a>
+        <a href="#contact">CONTACT</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Luxury Living Starts Here</h1>
+        <p>
+            Discover an exclusive collection of premium furniture
+            designed to transform your home into a timeless masterpiece.
+        </p>
+        <a class="button" href="#collection">EXPLORE COLLECTION</a>
+    </div>
+</section>
+
+<section class="section" id="collection">
+    <h2>Our Exclusive Collection</h2>
+    <p class="subtitle">Elegance, comfort and exceptional craftsmanship.</p>
+
+    <div class="products">
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=900" alt="Luxury sofa">
+            <h3>Royal Comfort Sofa</h3>
+            <p>From $2,490</p>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1499933374294-4584851497cc?w=900" alt="Designer table">
+            <h3>Imperial Dining Table</h3>
+            <p>From $3,200</p>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=900" alt="Luxury bedroom">
+            <h3>Signature Bedroom</h3>
+            <p>From $4,800</p>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=900" alt="Designer chair">
+            <h3>Elite Designer Chair</h3>
+            <p>From $890</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="about" id="about">
+    <h2>Designed for Extraordinary Living</h2>
+    <p>
+        At LUXORA, we believe furniture is more than decoration.
+        It is an expression of personality, lifestyle and refined taste.
+        Our collection brings together sophisticated design,
+        premium materials and timeless elegance.
+    </p>
+</section>
+
+<footer id="contact">
+    <h2 style="font-family:Georgia;color:#d5b77a">LUXORA</h2>
+    <p>Premium Furniture Collection</p>
+    <p>Contact: info@luxora.example</p>
+    <p>© 2026 LUXORA. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
+
