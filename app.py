@@ -123,117 +123,303 @@ def home():
 
     # Other regions
     return """
-    <!DOCTYPE html>
-    <html lang="ru">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Скоро открытие</title>
+    
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOYLAND — Kids Toy Store</title>
 
-        <style>
-            * { box-sizing: border-box; }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-            body {
-                margin: 0;
-                min-height: 100vh;
-                padding: 25px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                font-family: Arial, sans-serif;
-                background: linear-gradient(135deg, #e8edf2, #f8f5ef);
-                color: #293747;
-            }
+body {
+    font-family: Arial, sans-serif;
+    background: #fffaf4;
+    color: #263238;
+}
 
-            .card {
-                width: 100%;
-                max-width: 560px;
-                background: white;
-                border-radius: 24px;
-                overflow: hidden;
-                text-align: center;
-                box-shadow: 0 15px 45px rgba(0,0,0,.10);
-            }
+header {
+    background: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 15px rgba(0,0,0,.06);
+}
 
-            .photo {
-                width: 100%;
-                height: 250px;
-                object-fit: cover;
-                display: block;
-            }
+.logo {
+    font-size: 28px;
+    font-weight: 900;
+    color: #ff7043;
+}
 
-            .content {
-                padding: 35px 28px 40px;
-            }
+nav a {
+    margin-left: 25px;
+    text-decoration: none;
+    color: #444;
+    font-weight: bold;
+}
 
-            .icon {
-                font-size: 45px;
-                margin-bottom: 15px;
-            }
+.hero {
+    padding: 65px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+    background: #fff0dc;
+}
 
-            h1 {
-                font-size: 27px;
-                line-height: 1.3;
-                margin: 0 0 18px;
-            }
+.hero-text {
+    max-width: 500px;
+}
 
-            p {
-                font-size: 17px;
-                line-height: 1.7;
-                color: #687583;
-            }
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+    color: #293b50;
+}
 
-            .coming {
-                margin-top: 25px;
-                padding: 17px;
-                border-radius: 14px;
-                background: #edf3f7;
-                color: #294a62;
-                font-weight: bold;
-            }
+.hero p {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #65717d;
+    margin-bottom: 25px;
+}
 
-            .footer {
-                font-size: 13px;
-                color: #9aa3ab;
-                margin-top: 25px;
-            }
+.hero img {
+    width: 48%;
+    border-radius: 25px;
+    object-fit: cover;
+}
 
-            @media(max-width: 480px) {
-                .photo { height: 190px; }
-                .content { padding: 28px 20px; }
-                h1 { font-size: 23px; }
-            }
-        </style>
-    </head>
+.btn {
+    display: inline-block;
+    background: #ff7043;
+    color: white;
+    padding: 15px 27px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+}
 
-    <body>
-        <div class="card">
+.section {
+    padding: 60px 7%;
+}
 
-            <img class="photo"
-                 src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=1200"
-                 alt="Beautiful peaceful landscape">
+.section h2 {
+    text-align: center;
+    font-size: 34px;
+    margin-bottom: 35px;
+}
 
-            <div class="content">
-                <div class="icon">🌍</div>
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
 
-                <h1>Сервис недоступен для вашего региона</h1>
+.product {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,.07);
+    text-align: center;
+    padding-bottom: 25px;
+    transition: .3s;
+}
 
-                <p>
-                    Приносим свои искренние извинения
-                    за доставленные неудобства.
-                </p>
+.product:hover {
+    transform: translateY(-6px);
+}
 
-                <div class="coming">
-                    ✨ Скоро сервис будет доступен в вашем регионе!
-                </div>
+.product img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
 
-                <p class="footer">
-                    Благодарим вас за интерес и терпение ❤️
-                </p>
-            </div>
+.product h3 {
+    margin: 18px 10px 8px;
+    font-size: 20px;
+}
+
+.price {
+    color: #ff7043;
+    font-size: 22px;
+    font-weight: bold;
+    margin: 12px;
+}
+
+.product button {
+    border: none;
+    background: #ff7043;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.benefits {
+    background: #e9f7f1;
+    padding: 45px 7%;
+    text-align: center;
+}
+
+.benefits h2 {
+    margin-bottom: 25px;
+}
+
+.benefit-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 35px;
+    font-size: 17px;
+}
+
+footer {
+    background: #293b50;
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+footer p {
+    margin-top: 10px;
+    color: #d5dce3;
+}
+
+@media(max-width: 700px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 8px;
+        font-size: 13px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .hero img {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🧸 TOYLAND</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#products">Toys</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-text">
+        <h1>Big Smiles Start With Little Toys!</h1>
+        <p>
+            Discover a magical world of fun, creativity
+            and imagination. Find the perfect toy for
+            every little dreamer!
+        </p>
+        <a href="#products" class="btn">Explore Toys</a>
+    </div>
+
+    <img src="https://images.unsplash.com/photo-1558060370-d644479cb6f7?w=1000"
+         alt="Colorful children's toys">
+</section>
+
+<section class="section" id="products">
+    <h2>Our Bestselling Toys 🎁</h2>
+
+    <div class="products">
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1563901935883-cb4d6f4a4b3b?w=600"
+                 alt="Teddy bear">
+            <h3>Soft Teddy Bear</h3>
+            <p>Perfect cuddling friend</p>
+            <div class="price">$19.99</div>
+            <button onclick="buy('Soft Teddy Bear')">Buy Now</button>
         </div>
-    </body>
-    </html>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1599623560574-39d485900c95?w=600"
+                 alt="Building blocks">
+            <h3>Creative Building Blocks</h3>
+            <p>Learn while playing</p>
+            <div class="price">$24.99</div>
+            <button onclick="buy('Creative Building Blocks')">Buy Now</button>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1594787318286-3d835c1d207f?w=600"
+                 alt="Toy car">
+            <h3>Racing Toy Car</h3>
+            <p>Adventure starts here</p>
+            <div class="price">$14.99</div>
+            <button onclick="buy('Racing Toy Car')">Buy Now</button>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=600"
+                 alt="Colorful toys">
+            <h3>Creative Toy Set</h3>
+            <p>Fun for little explorers</p>
+            <div class="price">$29.99</div>
+            <button onclick="buy('Creative Toy Set')">Buy Now</button>
+        </div>
+
+    </div>
+</section>
+
+<section class="benefits">
+    <h2>Why Parents Love TOYLAND ❤️</h2>
+    <div class="benefit-list">
+        <div>🚚 Fast Delivery</div>
+        <div>🧸 Quality Toys</div>
+        <div>🔒 Secure Shopping</div>
+        <div>🎁 Wonderful Gifts</div>
+    </div>
+</section>
+
+<footer id="contact">
+    <h2>TOYLAND 🧸</h2>
+    <p>Making Childhood More Magical!</p>
+    <p>Contact: your-email@example.com</p>
+    <p>© 2026 TOYLAND. All rights reserved.</p>
+</footer>
+
+<script>
+function buy(product) {
+    alert("Thank you for your interest in " + product +
+          "! Please contact our store to place your order.");
+}
+</script>
+
+</body>
+</html>
+
     """
 
 
