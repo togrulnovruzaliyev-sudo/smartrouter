@@ -1,29 +1,28 @@
 
 from flask import Flask, request, redirect
 import requests
-import ipaddress
 
 app = Flask(__name__)
+
+DESTINATION_URL = "https://tgjpxb.com/LKdU"
+
 
 def get_country():
     forwarded = request.headers.get("X-Forwarded-For", "")
     ip = forwarded.split(",")[0].strip() if forwarded else request.remote_addr
 
     try:
-        address = ipaddress.ip_address(ip)
-        if not address.is_global:
-            return None
-
         response = requests.get(
             f"https://ipapi.co/{ip}/country/",
-            timeout=4
+            timeout=10
         )
         response.raise_for_status()
 
         country = response.text.strip().upper()
         return country if len(country) == 2 else None
 
-    except Exception:
+    except Exception as e:
+        print("GEOIP ERROR:", e)
         return None
 
 
@@ -91,14 +90,16 @@ def home():
         return """
         <h2>Не удалось определить ваш регион</h2>
         <p>Пожалуйста, попробуйте открыть страницу позже.</p>
-        """
+        """, 503
 
     return """
     <!DOCTYPE html>
     <html lang="ru">
-    <head><meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Региональная доступность</title></head>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Региональная доступность</title>
+    </head>
     <body style="font-family:Arial;text-align:center;padding:60px 20px">
         <h1>Сервис пока недоступен в вашем регионе</h1>
         <p>Благодарим за интерес к нашему сервису.</p>
@@ -111,14 +112,20 @@ def home():
 def continue_to_destination():
     if get_country() != "UZ":
         return redirect("/")
-    return redirect("https://tgjpxb.com/LKdU")
+    return redirect(DESTINATION_URL)
+
 
 @app.route("/debug-region")
 def debug_region():
+    forwarded = request.headers.get("X-Forwarded-For", "")
+    ip = forwarded.split(",")[0].strip() if forwarded else request.remote_addr
+    country = get_country()
+
     return f"""
-    Remote IP: {request.remote_addr}<br>
-    X-Forwarded-For: {request.headers.get('X-Forwarded-For')}<br>
-    X-Real-IP: {request.headers.get('X-Real-IP')}
+    IP: {ip}<br>
+    Country: {country}
     """
+
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
