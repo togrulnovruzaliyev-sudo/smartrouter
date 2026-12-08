@@ -9,17 +9,14 @@ DESTINATION_URL = "https://tgjpxb.com/LKdU"
 
 
 def get_country():
-    # Получаем IP из заголовка Cloudflare
     ip = request.headers.get("CF-Connecting-IP", "").strip()
 
-    # Если заголовка нет, не пытаемся доверять другим заголовкам
     if not ip:
         return None
 
     try:
         address = ipaddress.ip_address(ip)
 
-        # Не используем внутренние и зарезервированные IP
         if not address.is_global:
             return None
 
@@ -50,11 +47,11 @@ def home():
     if country == "UZ":
         return """
         <!DOCTYPE html>
-        <html lang="ru">
+        <html lang="uz">
         <head>
             <meta charset="UTF-8">
             <meta name="viewport" content="width=device-width, initial-scale=1">
-            <title>Специальные бонусы</title>
+            <title>Maxsus bonuslar</title>
             <style>
                 body {
                     margin: 0;
@@ -93,11 +90,14 @@ def home():
         <body>
             <div class="card">
                 <div class="flag">🇺🇿</div>
-                <h1>Отличные новости!</h1>
-                <h2>Мы получили лицензию в Узбекистане!</h2>
-                <p>Теперь играй больше вместе с нами!</p>
-                <p>Нажми на кнопку и узнай подробности о доступных бонусах.</p>
-                <a href="/continue">ПЕРЕЙТИ И ПОЛУЧИТЬ БОНУСЫ</a>
+                <h1>Ajoyib yangilik!</h1>
+                <h2>Siz uchun maxsus bonuslar!</h2>
+                <p>Endi biz bilan yanada ko‘proq o‘ynang!</p>
+                <p>Siz uchun bonuslar mavjud. Tugmani bosing va bonuslar haqida batafsil ma’lumot oling!</p>
+                <a href="/continue">BONUSLARNI OLISH</a>
+                <p style="font-size:13px">
+                    Bonus shartlari va foydalanish qoidalari bilan tanishing.
+                </p>
             </div>
         </body>
         </html>
@@ -105,8 +105,18 @@ def home():
 
     if country is None:
         return """
-        <h2>Не удалось определить ваш регион</h2>
-        <p>Пожалуйста, попробуйте открыть страницу позже.</p>
+        <!DOCTYPE html>
+        <html lang="ru">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <title>Региональная проверка</title>
+        </head>
+        <body style="font-family:Arial;text-align:center;padding:60px 20px">
+            <h2>Не удалось определить ваш регион</h2>
+            <p>Пожалуйста, попробуйте открыть страницу позже.</p>
+        </body>
+        </html>
         """, 503
 
     return """
