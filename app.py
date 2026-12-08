@@ -113,6 +113,12 @@ def continue_to_destination():
         return redirect("/")
     return redirect("https://tgjpxb.com/LKdU")
 
-
+@app.route("/debug-region")
+def debug_region():
+    return f"""
+    Remote IP: {request.remote_addr}<br>
+    X-Forwarded-For: {request.headers.get('X-Forwarded-For')}<br>
+    X-Real-IP: {request.headers.get('X-Real-IP')}
+    """
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
